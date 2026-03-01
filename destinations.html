@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations - Sunshine Tours</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .destination-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .filter-btn.active {
+            background-color: #0c4a6e;
+            /* sky-900 */
+            color: white;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Navigation (Same as Index) -->
+    <nav class="bg-white shadow-md fixed w-full z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="flex items-center gap-2">
+                        <i class="fas fa-sun text-yellow-500 text-3xl"></i>
+                        <span class="font-bold text-2xl tracking-tighter text-blue-900">SUNSHINE<span
+                                class="text-sky-500">TOURS</span></span>
+                    </a>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="index.html" class="text-gray-600 hover:text-sky-500 font-medium transition">Home</a>
+                    <a href="destinations.html"
+                        class="text-blue-900 hover:text-sky-500 font-medium transition">Destinations</a>
+                    <a href="packages.html" class="text-gray-600 hover:text-sky-500 font-medium transition">Packages</a>
+                    <a href="bookings.html" class="text-gray-600 hover:text-sky-500 font-medium transition">Bookings</a>
+                    <a href="contact.html" class="text-gray-600 hover:text-sky-500 font-medium transition">Contact</a>
+                    <a href="bookings.html"
+                        class="bg-sky-500 text-white px-6 py-2 rounded-full font-medium hover:bg-sky-600 transition shadow-lg hover:shadow-sky-500/30">Book
+                        Now</a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-gray-600 hover:text-gray-900 focus:outline-none mobile-menu-button">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden mobile-menu bg-white border-t">
+            <a href="index.html" class="block py-3 px-4 text-sm hover:bg-gray-100 text-gray-600">Home</a>
+            <a href="destinations.html"
+                class="block py-3 px-4 text-sm hover:bg-gray-100 text-blue-900 font-semibold">Destinations</a>
+            <a href="packages.html" class="block py-3 px-4 text-sm hover:bg-gray-100 text-gray-600">Packages</a>
+            <a href="bookings.html" class="block py-3 px-4 text-sm hover:bg-gray-100 text-gray-600">Bookings</a>
+            <a href="contact.html" class="block py-3 px-4 text-sm hover:bg-gray-100 text-gray-600">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <div class="bg-blue-900 pt-32 pb-16 text-center text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/world-map.png')]">
+        </div>
+        <div class="relative z-10 px-4">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4" data-aos="fade-down">Explore the World</h1>
+            <p class="text-xl text-blue-100 max-w-2xl mx-auto" data-aos="fade-up">From the pristine beaches of Sri Lanka
+                to the historic cities of Europe.</p>
+        </div>
+    </div>
+
+    <!-- Filter Buttons -->
+    <div class="max-w-7xl mx-auto px-4 py-8 sticky top-20 z-40 bg-gray-50/95 backdrop-blur-sm shadow-sm transition-all">
+        <div class="flex flex-wrap justify-center gap-4">
+            <button
+                class="filter-btn active px-6 py-2 rounded-full border border-blue-900 text-blue-900 font-medium hover:bg-blue-900 hover:text-white transition"
+                data-filter="all">All</button>
+            <button
+                class="filter-btn px-6 py-2 rounded-full border border-blue-900 text-blue-900 font-medium hover:bg-blue-900 hover:text-white transition"
+                data-filter="srilanka">Sri Lanka</button>
+            <button
+                class="filter-btn px-6 py-2 rounded-full border border-blue-900 text-blue-900 font-medium hover:bg-blue-900 hover:text-white transition"
+                data-filter="europe">Europe</button>
+            <button
+                class="filter-btn px-6 py-2 rounded-full border border-blue-900 text-blue-900 font-medium hover:bg-blue-900 hover:text-white transition"
+                data-filter="asia">Asia</button>
+        </div>
+    </div>
+
+    <!-- Destinations Grid -->
+    <div class="max-w-7xl mx-auto px-4 pb-20">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="destinations-grid">
+
+            <!-- Sri Lanka -->
+            <div class="destination-card group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-300"
+                data-category="srilanka" data-aos="fade-up">
+                <div class="relative h-60 overflow-hidden">
+                    <div
+                        class="absolute top-4 left-4 bg-yellow-500 text-white px-3 py-1 rounded-full text-xs font-bold uppercase z-10">
+                        Top Pick</div>
+                    <img src="https://images.unsplash.com/photo-1590766940555-accf22e6b54c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                        alt="Colombo" class="w-full h-full object-cover transition duration-500">
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold text-gray-800">Colombo</h3>
+                        <span class="text-sky-500 font-bold">$20</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4 line-clamp-3">The vibrant capital city. Experience a mix of
+                        modern life and colonial buildings, street markets, and the Galle Face Green.</p>
+                    <a href="bookings.html"
+                        class="block text-center border border-sky-500 text-sky-500 py-2 rounded-lg font-bold hover:bg-sky-500 hover:text-white transition">Book
+                        Now</a>
+                </div>
+            </div>
+
+            <div class="destination-card group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-300"
+                data-category="srilanka" data-aos="fade-up">
+                <div class="relative h-60 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1586724237569-f3d0c1dee8c6?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                        alt="Sigiriya" class="w-full h-full object-cover transition duration-500">
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold text-gray-800">Sigiriya</h3>
+                        <span class="text-sky-500 font-bold">$45</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4 line-clamp-3">The 8th Wonder of the World. An ancient palace
+                        located on top of a massive rock column.</p>
+                    <a href="bookings.html"
+                        class="block text-center border border-sky-500 text-sky-500 py-2 rounded-lg font-bold hover:bg-sky-500 hover:text-white transition">Book
+                        Now</a>
+                </div>
+            </div>
+
+            <div class="destination-card group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-300"
+                data-category="srilanka" data-aos="fade-up">
+                <div class="relative h-60 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1534947926214-539c32588c83?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                        alt="Mirissa" class="w-full h-full object-cover transition duration-500">
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold text-gray-800">Mirissa</h3>
+                        <span class="text-sky-500 font-bold">$30</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4 line-clamp-3">Famous for blue whales, dolphins, and vibrant
+                        nightlife on the beach. A perfect tropical getaway.</p>
+                    <a href="bookings.html"
+                        class="block text-center border border-sky-500 text-sky-500 py-2 rounded-lg font-bold hover:bg-sky-500 hover:text-white transition">Book
+                        Now</a>
+                </div>
+            </div>
+
+            <div class="destination-card group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-300"
+                data-category="srilanka" data-aos="fade-up">
+                <div class="relative h-60 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1543165365-0729210086c3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                        alt="Yala" class="w-full h-full object-cover transition duration-500">
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold text-gray-800">Yala National Park</h3>
+                        <span class="text-sky-500 font-bold">$60</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4 line-clamp-3">Home to the highest density of leopards in the
+                        world. Experience a thrilling safari adventure.</p>
+                    <a href="bookings.html"
+                        class="block text-center border border-sky-500 text-sky-500 py-2 rounded-lg font-bold hover:bg-sky-500 hover:text-white transition">Book
+                        Now</a>
+                </div>
+            </div>
+
+            <!-- Europe: Germany -->
+            <div class="destination-card group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-300"
+                data-category="europe" data-aos="fade-up">
+                <div class="relative h-60 overflow-hidden">
+                    <div
+                        class="absolute top-4 left-4 bg-sky-600 text-white px-3 py-1 rounded-full text-xs font-bold uppercase z-10">
+                        Popular</div>
+                    <img src="https://images.unsplash.com/photo-1565426873118-a1bd46b42b7f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                        alt="Cologne" class="w-full h-full object-cover transition duration-500">
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold text-gray-800">Cologne (Köln)</h3>
+                        <span class="text-sky-500 font-bold">€120</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4 line-clamp-3">View the Gothic masterpiece, Cologne Cathedral,
+                        and stroll along the Rhine river.</p>
+                    <a href="bookings.html"
+                        class="block text-center border border-sky-500 text-sky-500 py-2 rounded-lg font-bold hover:bg-sky-500 hover:text-white transition">Book
+                        Now</a>
+                </div>
+            </div>
+
+            <div class="destination-card group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-300"
+                data-category="europe" data-aos="fade-up">
+                <div class="relative h-60 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1599946347371-68eb71b16afc?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                        alt="Berlin" class="w-full h-full object-cover transition duration-500">
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold text-gray-800">Berlin</h3>
+                        <span class="text-sky-500 font-bold">€150</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4 line-clamp-3">A city of history and art. Visit the Berlin Wall,
+                        Brandenburg Gate, and world-class museums.</p>
+                    <a href="bookings.html"
+                        class="block text-center border border-sky-500 text-sky-500 py-2 rounded-lg font-bold hover:bg-sky-500 hover:text-white transition">Book
+                        Now</a>
+                </div>
+            </div>
+
+            <div class="destination-card group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-300"
+                data-category="europe" data-aos="fade-up">
+                <div class="relative h-60 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1541336032412-20489561c70e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                        alt="Munich" class="w-full h-full object-cover transition duration-500">
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold text-gray-800">Munich</h3>
+                        <span class="text-sky-500 font-bold">€150</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4 line-clamp-3">Home of Oktoberfest, grand beer halls, and
+                        beautiful Bavarian architecture.</p>
+                    <a href="bookings.html"
+                        class="block text-center border border-sky-500 text-sky-500 py-2 rounded-lg font-bold hover:bg-sky-500 hover:text-white transition">Book
+                        Now</a>
+                </div>
+            </div>
+
+            <!-- Other Europe -->
+            <div class="destination-card group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-300"
+                data-category="europe" data-aos="fade-up">
+                <div class="relative h-60 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                        alt="France" class="w-full h-full object-cover transition duration-500">
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold text-gray-800">Paris, France</h3>
+                        <span class="text-sky-500 font-bold">€200</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4 line-clamp-3">The romantic capital of the world. Eiffel Tower,
+                        Louvre Museum, and exquisite cuisine.</p>
+                    <a href="bookings.html"
+                        class="block text-center border border-sky-500 text-sky-500 py-2 rounded-lg font-bold hover:bg-sky-500 hover:text-white transition">Book
+                        Now</a>
+                </div>
+            </div>
+
+            <div class="destination-card group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-300"
+                data-category="europe" data-aos="fade-up">
+                <div class="relative h-60 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1533050487297-09b450131914?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                        alt="Italy" class="w-full h-full object-cover transition duration-500">
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold text-gray-800">Rome, Italy</h3>
+                        <span class="text-sky-500 font-bold">€180</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4 line-clamp-3">Walk through the Colosseum and experience the
+                        heart of the Roman Empire.</p>
+                    <a href="bookings.html"
+                        class="block text-center border border-sky-500 text-sky-500 py-2 rounded-lg font-bold hover:bg-sky-500 hover:text-white transition">Book
+                        Now</a>
+                </div>
+            </div>
+
+            <!-- Asia -->
+            <div class="destination-card group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-300"
+                data-category="asia" data-aos="fade-up">
+                <div class="relative h-60 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                        alt="Thailand" class="w-full h-full object-cover transition duration-500">
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold text-gray-800">Bangkok, Thailand</h3>
+                        <span class="text-sky-500 font-bold">$50</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4 line-clamp-3">Street food, golden temples, and vibrant night
+                        markets make this a must-visit.</p>
+                    <a href="bookings.html"
+                        class="block text-center border border-sky-500 text-sky-500 py-2 rounded-lg font-bold hover:bg-sky-500 hover:text-white transition">Book
+                        Now</a>
+                </div>
+            </div>
+
+            <div class="destination-card group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-300"
+                data-category="asia" data-aos="fade-up">
+                <div class="relative h-60 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                        alt="Japan" class="w-full h-full object-cover transition duration-500">
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold text-gray-800">Tokyo, Japan</h3>
+                        <span class="text-sky-500 font-bold">$200</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4 line-clamp-3">A neon-lit wonder. Experience ancient shrines
+                        alongside futuristic technology.</p>
+                    <a href="bookings.html"
+                        class="block text-center border border-sky-500 text-sky-500 py-2 rounded-lg font-bold hover:bg-sky-500 hover:text-white transition">Book
+                        Now</a>
+                </div>
+            </div>
+
+            <div class="destination-card group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-300"
+                data-category="asia" data-aos="fade-up">
+                <div class="relative h-60 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1525625294572-1b1f3a2b7c4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                        alt="Singapore" class="w-full h-full object-cover transition duration-500">
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold text-gray-800">Singapore</h3>
+                        <span class="text-sky-500 font-bold">$100</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4 line-clamp-3">Explore Marina Bay Sands, Gardens by the Bay, and
+                        premium shopping.</p>
+                    <a href="bookings.html"
+                        class="block text-center border border-sky-500 text-sky-500 py-2 rounded-lg font-bold hover:bg-sky-500 hover:text-white transition">Book
+                        Now</a>
+                </div>
+            </div>
+
+
+            <!-- Additional Asia -->
+            <div class="destination-card group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-300"
+                data-category="asia" data-aos="fade-up">
+                <div class="relative h-60 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1528127269322-539801943592?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                        alt="Vietnam" class="w-full h-full object-cover transition duration-500">
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold text-gray-800">Ha Long Bay, Vietnam</h3>
+                        <span class="text-sky-500 font-bold">$100</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4 line-clamp-3">Emerald waters and thousands of towering
+                        limestone islands topped by rainforests.</p>
+                    <a href="bookings.html"
+                        class="block text-center border border-sky-500 text-sky-500 py-2 rounded-lg font-bold hover:bg-sky-500 hover:text-white transition">Book
+                        Now</a>
+                </div>
+            </div>
+
+            <div class="destination-card group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-300"
+                data-category="asia" data-aos="fade-up">
+                <div class="relative h-60 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1508804185872-d7badad00f7d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                        alt="China" class="w-full h-full object-cover transition duration-500">
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold text-gray-800">Great Wall, China</h3>
+                        <span class="text-sky-500 font-bold">$300</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4 line-clamp-3">One of the greatest wonders of the world, winding
+                        up and down across deserts helping to protect the empire.</p>
+                    <a href="bookings.html"
+                        class="block text-center border border-sky-500 text-sky-500 py-2 rounded-lg font-bold hover:bg-sky-500 hover:text-white transition">Book
+                        Now</a>
+                </div>
+            </div>
+
+            <div class="destination-card group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-300"
+                data-category="asia" data-aos="fade-up">
+                <div class="relative h-60 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1538485399081-7191377e8241?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                        alt="Korea" class="w-full h-full object-cover transition duration-500">
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold text-gray-800">Seoul, South Korea</h3>
+                        <span class="text-sky-500 font-bold">$250</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4 line-clamp-3">A huge metropolis where modern skyscrapers,
+                        high-tech subways and pop culture meet Buddhist temples.</p>
+                    <a href="bookings.html"
+                        class="block text-center border border-sky-500 text-sky-500 py-2 rounded-lg font-bold hover:bg-sky-500 hover:text-white transition">Book
+                        Now</a>
+                </div>
+            </div>
+
+            <!-- Additional Europe -->
+            <div class="destination-card group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-300"
+                data-category="europe" data-aos="fade-up">
+                <div class="relative h-60 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                        alt="London" class="w-full h-full object-cover transition duration-500">
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold text-gray-800">London, UK</h3>
+                        <span class="text-sky-500 font-bold">€250</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4 line-clamp-3">Big Ben, the London Eye, and the Royal Palace. A
+                        city of timeless history.</p>
+                    <a href="bookings.html"
+                        class="block text-center border border-sky-500 text-sky-500 py-2 rounded-lg font-bold hover:bg-sky-500 hover:text-white transition">Book
+                        Now</a>
+                </div>
+            </div>
+
+            <div class="destination-card group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-300"
+                data-category="europe" data-aos="fade-up">
+                <div class="relative h-60 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1601581875309-4286b9493f47?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                        alt="Santorini" class="w-full h-full object-cover transition duration-500">
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold text-gray-800">Santorini, Greece</h3>
+                        <span class="text-sky-500 font-bold">€300</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4 line-clamp-3">White cubic buildings with blue domes, crystal
+                        clear waters, and stunning sunsets.</p>
+                    <a href="bookings.html"
+                        class="block text-center border border-sky-500 text-sky-500 py-2 rounded-lg font-bold hover:bg-sky-500 hover:text-white transition">Book
+                        Now</a>
+                </div>
+            </div>
+
+            <div class="destination-card group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-300"
+                data-category="europe" data-aos="fade-up">
+                <div class="relative h-60 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1513326738677-b964603b136d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                        alt="Moscow" class="w-full h-full object-cover transition duration-500">
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold text-gray-800">Moscow, Russia</h3>
+                        <span class="text-sky-500 font-bold">€200</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4 line-clamp-3">The Red Square, Kremlin, and colorful onion domes
+                        of Saint Basil's Cathedral.</p>
+                    <a href="bookings.html"
+                        class="block text-center border border-sky-500 text-sky-500 py-2 rounded-lg font-bold hover:bg-sky-500 hover:text-white transition">Book
+                        Now</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer (Same as Index) -->
+    <footer class="bg-gray-900 text-gray-300 pt-16 pb-8">
+        <div
+            class="max-w-7xl mx-auto px-4 border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm">
+            <p>&copy; 2026 Sunshine Tours. All rights reserved.</p>
+            <p class="mt-2 md:mt-0 font-medium text-gray-500">Owner and Created by <span
+                    class="text-sky-500">Shehan</span></p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+
+        // Simple Filter Logic
+        const buttons = document.querySelectorAll('.filter-btn');
+        const cards = document.querySelectorAll('.destination-card');
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all
+                buttons.forEach(b => b.classList.remove('active', 'bg-blue-900', 'text-white'));
+                buttons.forEach(b => b.classList.add('text-blue-900'));
+
+                // Add active to clicked
+                btn.classList.add('active', 'bg-blue-900', 'text-white');
+                btn.classList.remove('text-blue-900');
+
+                const filter = btn.getAttribute('data-filter');
+
+                cards.forEach(card => {
+                    const category = card.getAttribute('data-category');
+                    if (filter === 'all' || category === filter) {
+                        card.style.display = 'block';
+                        // Re-trigger AOS
+                        card.classList.add('aos-animate');
+                    } else {
+                        card.style.display = 'none';
+                        card.classList.remove('aos-animate');
+                    }
+                });
+            });
+        });
+
+        // Mobile menu toggle
+        const menuBtn = document.querySelector("button.mobile-menu-button");
+        const menu = document.querySelector(".mobile-menu");
+
+        menuBtn.addEventListener("click", () => {
+            menu.classList.toggle("hidden");
+        });
+    </script>
+</body>
+
+</html>
